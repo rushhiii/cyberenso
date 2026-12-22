@@ -35,9 +35,9 @@ CyberEnsō preserves those ideas in a digital medium:
 - **Local digesting** keeps the text in the browser while shaping the mark.
 - **SVG output** keeps the mark expressive and sharp at every scale.
 
-The interface uses a quiet paper palette, restrained borders, and generous
-space around the mark. The UI should feel like a frame for the gesture, not
-another focal point.
+The interface is set as a potter's studio: clay, glazed tiles and a kiln
+shelf, in quiet light. It frames the gesture and steps back; the mark stays
+the only focal point on each page.
 
 ## Further reading
 

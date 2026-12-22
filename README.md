@@ -39,11 +39,26 @@ hand-made quality.
 4. The renderer emits an SVG made from 60 layered `<path>` elements. The paths
    follow a large, stable circular sweep, leaving a brush-like opening near
    the lower edge instead of collapsing into a shallow U-shape.
-5. Choose custom ink and paper colors or use a palette preset. Optional corner
-   text can show the author, title, first line, or full quote. The download
-   actions export the selected mark as SVG or a 2048px PNG. Saved work,
-   including its colors and corner-text choice, is stored in browser
-   `localStorage` and can be reopened from History.
+5. Choose custom ink and paper colors or one of seven glaze presets (Shino,
+   Sumi, Ash, Celadon, Oribe, Ruri, Tenmoku). Optional corner text can show
+   the author, title, first line, or full quote. The marks can be exported as
+   SVG, a 2048px PNG, or a 3600px print file (12 inches at 300 dpi), or shared
+   as an image where the browser supports it. Saved work, including its
+   colors, direction and corner-text choice, is stored in browser
+   `localStorage` and can be reopened from History, where it can also be
+   downloaded or removed. An unsaved draft is kept in the browser, so the
+   editor opens where you left it.
+
+## Design
+
+The site is set as a potter's studio: speckled stoneware clay as the ground
+(tenmoku glaze in the dark theme), each mark shown as a glazed tile, and
+History as a kiln shelf of tiles with their inscriptions. The stroke draws
+itself in one breath when a mark is made, saving gives the tile a brief kiln
+glow, and the home page lets you type a line and watch the mark change before
+taking it into the studio. Type is Zen Old Mincho and Zen Kaku Gothic New,
+self-hosted under the SIL Open Font License. Motion is turned off when the
+system asks for reduced motion.
 
 This design keeps the output crisp at any size and makes the artwork easy to
 inspect: the generated SVG is the actual drawing, not a screenshot.
@@ -59,7 +74,10 @@ inspect: the generated SVG is the actual drawing, not a screenshot.
 ├── assets/
 │   ├── app.js                 # Hashing, SVG generation, and history logic
 │   ├── app.css                # Shared visual system and responsive layout
-│   ├── quotes.json             # Quote and poem source data for the editor
+│   ├── theme.js               # Applies the saved light or dark theme before paint
+│   ├── icons.svg              # Interface icons
+│   ├── fonts/                 # Zen Old Mincho and Zen Kaku Gothic New (OFL)
+│   ├── quotes.json            # Quote and poem source data for the editor
 │   ├── manifest.json          # PWA metadata
 │   └── icons and enso.png     # Favicons and social preview artwork
 ├── docs/

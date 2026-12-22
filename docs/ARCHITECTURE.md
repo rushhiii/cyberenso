@@ -4,8 +4,10 @@
 
 CyberEnsō is a static multi-page application. `index.html`, `create.html`,
 `history.html`, and `about.html` are separate entry points connected by the
-shared navigation. Each page loads `assets/app.js` and `assets/app.css`.
-There is no framework runtime or server dependency.
+shared navigation. Each page loads `assets/theme.js` in the head (so the saved
+theme applies before the first paint), `assets/app.css`, and `assets/app.js`.
+There is no framework runtime or server dependency. Fonts are self-hosted in
+`assets/fonts/`; nothing is loaded from a CDN.
 
 The old compiled export in `assets/index-CF1CkH1m.js` is not used by the live
 pages. Keeping the current logic in a small readable module makes the hashing,
@@ -39,7 +41,21 @@ hash behavior and brush variation faithful while producing the intended open
 Ensō silhouette at the larger presentation radius.
 
 Quote content is kept separately in `assets/quotes.json`; the editor loads it
-only when “Use a quote” is selected.
+when “Use a quote” is selected, and the home page uses it for its shelf of six
+pieces. Shelf pieces use variations seeded from their text, so they look the
+same on every visit.
+
+## Browser storage
+
+| Key | Storage | Holds |
+| --- | --- | --- |
+| `cyberenso-history` | localStorage | Saved marks, newest first, at most 30 |
+| `cyberenso-draft` | localStorage | The unsaved editor draft |
+| `cyberenso-theme` | localStorage | `light` or `dark` |
+| `cyberenso-handoff` | sessionStorage | The line typed on the home page, read once by the editor |
+
+The home page hands its line to the editor through sessionStorage rather than
+the URL, so the text never appears in a request to the host.
 
 ## Deployment
 

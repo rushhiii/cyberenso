@@ -1,17 +1,100 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="CyberEnsō turns words into digest-driven digital brushstrokes.">
-  <title>CyberEnsō — Make a mark</title><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png"><link rel="apple-touch-icon" href="assets/apple-icon-180x180.png"><link rel="manifest" href="assets/manifest.json"><link rel="stylesheet" href="assets/app.css">
+  <meta name="theme-color" content="#c9bdaa">
+  <meta property="og:title" content="CyberEnsō — Make a mark">
+  <meta property="og:description" content="Turn a thought into a mark: your words, hashed in the browser, become one open circle of sixty strokes.">
+  <meta property="og:image" content="https://cyberenso.vercel.app/assets/enso.png">
+  <meta property="og:type" content="website">
+  <title>CyberEnsō — Make a mark</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="assets/apple-icon-180x180.png">
+  <link rel="manifest" href="assets/manifest.json">
+  <link rel="preload" href="assets/fonts/zen-old-mincho-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/app.css?v=kiln4">
+  <script src="assets/theme.js?v=kiln4"></script>
 </head>
 <body>
-  <header class="shell nav"><a class="brand" href="index.html">Cyber<span>Ensō</span></a><button class="menu" aria-label="Toggle navigation">☰</button>  <nav class="nav-links"><a class="active" href="index.html">Home</a><a href="create.html">Create</a><a href="history.html">History</a><a href="about.html">About</a><a href="https://github.com/rushhiii/cyberenso" target="_blank" rel="noreferrer">GitHub ↗</a></nav></header>
+  <header class="site-head">
+    <a class="wordmark" href="index.html">CyberEnsō</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="create.html">Create</a>
+      <a href="history.html">History<span class="count" data-history-count></span></a>
+      <a href="about.html">About</a>
+      <a class="nav-ext" href="https://github.com/rushhiii/cyberenso" target="_blank" rel="noreferrer">GitHub<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#theme"/></svg></button>
+  </header>
+
   <main>
-    <section class="shell hero"><div><p class="eyebrow">A digital gesture</p><h1>Turn a thought into a mark.</h1><p class="lead">CyberEnsō transforms your words into a unique, repeatable brushstroke. A quiet space to write, reflect, and make something that belongs only to this moment.</p><div class="actions"><a class="button" href="create.html">Create an Ensō</a><a class="button ghost" href="about.html">How it works</a></div></div><div class="art-card" id="home-art"></div></section>
-    <section class="shell section"><div class="section-head"><h2>Make space for the process.</h2><p>An ensō is not a perfect circle. It is the trace of one breath, one movement, one state of mind.</p></div><div class="cards"><article class="card"><h3>01 · Write</h3><p>Start with a poem, a thought, or a few honest words. Nothing leaves your browser.</p></article><article class="card"><h3>02 · Transform</h3><p>The original BLAKE2b digest changes the digit stream, endpoints, and resulting gesture when your text changes.</p></article><article class="card"><h3>03 · Keep</h3><p>Save a moment to local history, or download a crisp SVG to keep forever.</p></article></div></section>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 class="display reveal" id="hero-title">Turn a thought into a mark.</h1>
+        <p class="lead reveal" style="--d:1">CyberEnsō transforms your words into a unique, repeatable brushstroke. A quiet space to write, reflect, and make something that belongs only to this moment.</p>
+        <div class="reveal" style="--d:2">
+          <div class="glazes" id="home-glazes" role="group" aria-label="Glaze"></div>
+          <p class="glaze-note">Try a glaze. The mark stays yours either way.</p>
+        </div>
+      </div>
+
+      <div class="hero-art reveal" style="--d:1">
+        <div class="tile" id="home-art" role="img" aria-label="An ensō drawn from the line below"></div>
+        <form class="line-form" id="line-form">
+          <label class="line-field underline-field">
+            <span class="visually-hidden">Write a line</span>
+            <input id="home-line" name="line" autocomplete="off" placeholder="A quiet mind makes room." maxlength="400">
+          </label>
+          <a class="button" id="to-studio" href="create.html">Take it to the studio</a>
+        </form>
+      </div>
+
+      <p class="inscription reveal" style="--d:3" lang="ja" aria-hidden="true">円相</p>
+    </section>
+
+    <section class="process" aria-labelledby="process-title">
+      <div class="process-head">
+        <h2 class="section-title" id="process-title">Make space for the process.</h2>
+        <p>An ensō is not a perfect circle. It is the trace of one breath, one movement, one state of mind.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <h3>Write</h3>
+          <p>Start with a poem, a thought, or a few honest words. Nothing leaves your browser.</p>
+          <div class="step-body"><p class="step-line" id="process-line">A quiet mind makes room.</p></div>
+        </li>
+        <li class="step">
+          <h3>Transform</h3>
+          <p>The original BLAKE2b digest changes the digit stream, endpoints, and resulting gesture when your text changes.</p>
+          <div class="step-body digest">
+            <code class="digest-hex" id="process-hex"></code>
+            <div class="digits" id="process-digits" aria-hidden="true"></div>
+            <p class="digits-note">Each of these sixty digits steers one arc. Point at a digit to find its arc.</p>
+          </div>
+        </li>
+        <li class="step">
+          <h3>Keep</h3>
+          <p>Save a moment to local history, or download a crisp SVG to keep forever.</p>
+          <div class="step-body"><div class="tile" id="process-mark" role="img" aria-label="The same mark, with the selected arc lit"></div></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="poems" aria-labelledby="poems-title">
+      <div class="poems-head">
+        <h2 class="section-title" id="poems-title">Begin with a poem.</h2>
+        <p>Six lines from the studio's shelf, each already fired. Open one to make it your own.</p>
+      </div>
+      <div class="shelves" id="poem-shelf"></div>
+    </section>
   </main>
-  <footer class="shell footer"><div><strong>CyberEnsō</strong><span>Open, local, BLAKE2b-driven generative art.</span></div><div class="footer-links"><a href="https://github.com/rushhiii/cyberenso" target="_blank" rel="noreferrer">GitHub</a><a href="about.html">About</a><a href="create.html">Create</a><button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">☾</button></div></footer>
-  <script src="assets/app.js?v=corner7"></script><script>createSvg("A quiet mind makes room").then((svg) => { document.querySelector("#home-art").innerHTML = svg; });</script>
+
+  <footer class="site-foot">
+    <p><span class="wordmark">CyberEnsō</span><span>Open, local, BLAKE2b-driven generative art.</span></p>
+    <nav aria-label="Footer"><a href="https://github.com/rushhiii/cyberenso" target="_blank" rel="noreferrer">GitHub</a><a href="about.html">About</a><a href="create.html">Create</a></nav>
+  </footer>
+  <script src="assets/app.js?v=kiln4"></script>
 </body>
 </html>
