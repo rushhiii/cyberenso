@@ -777,9 +777,9 @@ function initHistory() {
         <p class="piece-title">${escapeHtml(item.title)}</p>
         <p class="piece-meta">${escapeHtml(item.author || "Anonymous")} · <time datetime="${escapeHtml(item.created)}">${dateFormat.format(new Date(item.created))}</time></p>
         <div class="piece-actions">
-          <button class="text-button" type="button" data-act="share"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#share"/></svg>Share</button>
-          <button class="text-button" type="button" data-act="png"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download"/></svg>Download</button>
-          <button class="text-button" type="button" data-act="remove"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#remove"/></svg>Remove</button>
+          <button class="text-button" type="button" data-act="share" title="Share"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#share"/></svg><span class="act-label">Share</span></button>
+          <button class="text-button" type="button" data-act="png" title="Download"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download"/></svg><span class="act-label">Download</span></button>
+          <button class="text-button" type="button" data-act="remove" title="Remove"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#remove"/></svg><span class="act-label">Remove</span></button>
         </div>
       </figcaption>
     </figure>`;
