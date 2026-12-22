@@ -16,6 +16,7 @@
   <img alt="CSS" src="https://img.shields.io/badge/CSS-2d241d?style=for-the-badge&logo=css&logoColor=ecdfcc">
   <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-2d241d?style=for-the-badge&logo=javascript&logoColor=ecdfcc">
   <img alt="Vercel" src="https://img.shields.io/badge/Vercel-2d241d?style=for-the-badge&logo=vercel&logoColor=ecdfcc">
+  <a href="LICENSE"><img alt="Licence: all rights reserved" src="https://img.shields.io/badge/licence-all_rights_reserved-2d241d?style=for-the-badge&labelColor=18130f"></a>
 </p>
 
 <p align="center">
@@ -188,6 +189,7 @@ Clearing the site's data in your browser removes all of it.
 │   ├── HASHING.md             # BLAKE2b and geometry pipeline
 │   └── ENSO.md                # Cultural and visual background
 ├── .github/assets/            # Images used in this README
+├── LICENSE
 └── README.md
 ```
 
@@ -229,3 +231,8 @@ also on the site's [About page](about.html).
 The poems are part of the app's sample data. The ensō itself belongs to Zen
 calligraphy; this project is a contemporary digital interpretation, not a
 replacement for the traditional practice.
+
+## Licence
+
+All rights reserved: see [`LICENSE`](LICENSE). Marks you make are yours. The
+original generator is Utsob's, and the fonts keep their Open Font License.
